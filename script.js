@@ -14,6 +14,10 @@ if (menuToggle && navLinks) {
   const stage = document.getElementById('visitor-globe-stage');
   const locationButton = document.getElementById('visitor-location-button');
   const statusText = document.getElementById('visitor-globe-status-text');
+  function setVisitorText(element, english, chinese) {
+    if (window.siteLanguage) window.siteLanguage.setText(element, english, chinese);
+    else element.textContent = english;
+  }
 
   if (!card || !canvas || !stage || !locationButton || !statusText) {
     return;
@@ -106,7 +110,7 @@ if (menuToggle && navLinks) {
 
       canvas.hidden = true;
       card.classList.add('visitor-data-active');
-      statusText.textContent = 'Live';
+      setVisitorText(statusText, 'Live', '实时');
 
       const syncGlobeSize = () => {
         const nextSize = getGlobeSize();
@@ -173,13 +177,13 @@ if (menuToggle && navLinks) {
           world
             .pointsData(points)
             .ringsData(points.slice(-40));
-          statusText.textContent = visitorCount === 1 ? '1 record' : `${visitorCount} records`;
+          setVisitorText(statusText, visitorCount === 1 ? '1 record' : `${visitorCount} records`, `${visitorCount} 条记录`);
           mount.setAttribute(
             'aria-label',
             `Interactive globe with ${visitorCount} approximate visitor ${visitorCount === 1 ? 'record' : 'records'}. Drag to rotate and scroll to zoom.`
           );
         } catch (error) {
-          statusText.textContent = 'Interactive';
+          setVisitorText(statusText, 'Interactive', '互动模式');
         }
       };
 
@@ -200,7 +204,7 @@ if (menuToggle && navLinks) {
       mount.remove();
       canvas.hidden = false;
       card.classList.remove('visitor-data-active');
-      statusText.textContent = 'Interactive';
+      setVisitorText(statusText, 'Interactive', '互动模式');
     }
   };
 
@@ -425,12 +429,12 @@ if (menuToggle && navLinks) {
 
   locationButton.addEventListener('click', () => {
     if (!navigator.geolocation) {
-      message.textContent = 'Location is not supported by this browser';
+      setVisitorText(message, 'Location is not supported by this browser', '此浏览器不支持定位');
       locationButton.disabled = true;
       return;
     }
 
-    message.textContent = 'Waiting for location permission...';
+    setVisitorText(message, 'Waiting for location permission...', '正在等待定位授权…');
     locationButton.disabled = true;
 
     navigator.geolocation.getCurrentPosition(
@@ -439,13 +443,13 @@ if (menuToggle && navLinks) {
           latitude: Math.round(position.coords.latitude * 10) / 10,
           longitude: Math.round(position.coords.longitude * 10) / 10
         });
-        message.textContent = 'Your approximate location is marked';
-        statusText.textContent = '1 visitor';
-        locationButton.textContent = 'Visit marked';
+        setVisitorText(message, 'Your approximate location is marked', '已记录你的大致位置');
+        setVisitorText(statusText, '1 visitor', '1 位访客');
+        setVisitorText(locationButton, 'Visit marked', '已记录访问');
         canvas.setAttribute('aria-label', 'Interactive purple globe with one approximate visitor location');
       },
       () => {
-        message.textContent = 'Location permission was not granted';
+        setVisitorText(message, 'Location permission was not granted', '未取得定位权限');
         locationButton.disabled = false;
       },
       {

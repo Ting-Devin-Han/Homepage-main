@@ -22,18 +22,22 @@
     { id: 'activity-zhengzhou-apr-2026', city: 'Zhengzhou', region: 'China', date: 'April 2026', coordinates: [34.7466, 113.6254] }
   ];
 
-  const albums = Array.from(document.querySelectorAll('.album'));
-  activityRecords.forEach((record) => {
-    const album = albums.find((candidate) => {
-      const heading = candidate.querySelector('h3')?.textContent || '';
-      return heading.includes(record.city) && heading.includes(record.date);
-    });
-
-    if (album) {
-      album.id = record.id;
-      album.dataset.activityLocation = record.label || record.city;
-    }
-  });
+  const cityNames = {
+    Dubai: '迪拜', Zhuhai: '珠海', 'Hong Kong': '香港', Shenzhen: '深圳',
+    Guangzhou: '广州', Hangzhou: '杭州', Brisbane: '布里斯班', Beijing: '北京',
+    Minneapolis: '明尼阿波利斯', Zhengzhou: '郑州'
+  };
+  const regionNames = { China: '中国', UAE: '阿联酋', Australia: '澳大利亚', USA: '美国' };
+  const months = { April: 4, June: 6, July: 7, August: 8, September: 9, November: 11 };
+  const chineseDate = (date) => {
+    const [month, year] = date.split(' ');
+    return months[month] ? year + ' 年 ' + months[month] + ' 月' : date;
+  };
+  const pick = (en, zh) => window.siteLanguage?.pick(en, zh) ?? en;
+  const write = (element, en, zh) => {
+    if (window.siteLanguage) window.siteLanguage.setText(element, en, zh);
+    else if (element) element.textContent = en;
+  };
 
   const groupedLocations = Array.from(
     activityRecords.reduce((groups, record) => {
@@ -58,7 +62,8 @@
   });
 
   if (summaryElement) {
-    summaryElement.textContent = `${groupedLocations.length} cities · ${activityRecords.length} activities`;
+    write(summaryElement, `${groupedLocations.length} cities · ${activityRecords.length} activities`,
+      `${groupedLocations.length} 座城市 · ${activityRecords.length} 场活动`);
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,13 +100,14 @@
 
     const name = document.createElement('span');
     name.className = 'activity-location-name';
-    name.textContent = location.city;
+    write(name, location.city, cityNames[location.city] || location.city);
 
     const meta = document.createElement('span');
     meta.className = 'activity-location-meta';
-    meta.textContent = location.city === baseCity
-      ? `3DSTAILAB base · ${location.records.length} activities`
-      : `${location.region} · ${location.records.length} ${location.records.length === 1 ? 'activity' : 'activities'}`;
+    const count = location.records.length;
+    const enRegion = location.city === baseCity ? '3DSTAILAB base' : location.region;
+    const zhRegion = location.city === baseCity ? '3DSTAILAB 所在地' : regionNames[location.region];
+    write(meta, `${enRegion} · ${count} ${count === 1 ? 'activity' : 'activities'}`, `${zhRegion} · ${count} 场活动`);
 
     button.append(name, meta);
     button.addEventListener('click', () => {
@@ -128,7 +134,7 @@
   if (!window.L) {
     mapElement.classList.add('is-unavailable');
     if (statusElement) {
-      statusElement.textContent = 'The interactive map is unavailable. Use the location index to open each activity.';
+      write(statusElement, 'The interactive map is unavailable. Use the location index to open each activity.', '地图暂不可用。你仍可从城市列表跳转到对应的活动相册。');
     }
     return;
   }
@@ -142,8 +148,23 @@
     maxBounds: [[-85, -190], [85, 190]],
     worldCopyJump: true,
     scrollWheelZoom: false,
-    attributionControl: true
+    attributionControl: true,
+    zoomControl: false
   });
+
+  const zoom = window.L.control.zoom().addTo(map);
+  function labelZoom() {
+    const labels = [
+      ['.leaflet-control-zoom-in', pick('Zoom in', '放大')],
+      ['.leaflet-control-zoom-out', pick('Zoom out', '缩小')]
+    ];
+    for (const [selector, label] of labels) {
+      const control = zoom.getContainer()?.querySelector(selector);
+      control?.setAttribute('title', label);
+      control?.setAttribute('aria-label', label);
+    }
+  }
+  labelZoom();
 
   window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     minZoom: 1,
@@ -185,33 +206,37 @@
       <span class="activity-base-orbit activity-base-orbit-inner"></span>
       <span class="activity-marker-pulse"></span>
       <span class="activity-marker-core"></span>
-      <span class="activity-base-label">Zhuhai base</span>
+      <span class="activity-base-label">${pick('Zhuhai base', '珠海')}</span>
     `,
     iconSize: [52, 52],
     iconAnchor: [26, 26],
     popupAnchor: [0, -23]
   });
 
-  groupedLocations.forEach((location) => {
+  const buildPopup = (location) => {
     const eventLinks = location.records.map((record) => (
-      `<li><a href="#${record.id}" data-activity-target="${record.id}">${record.date}</a></li>`
+      `<li><a href="#${record.id}" data-activity-target="${record.id}">${pick(record.date, chineseDate(record.date))}</a></li>`
     )).join('');
 
     const isBase = location.city === baseCity;
-    const popupContent = `
+    return `
       <div class="activity-map-popup${isBase ? ' is-base' : ''}">
-        <strong>${location.city}</strong>
-        <span>${isBase ? '3DSTAILAB base · China' : location.region}</span>
+        <strong>${pick(location.city, cityNames[location.city] || location.city)}</strong>
+        <span>${isBase ? pick('3DSTAILAB base · China', '3DSTAILAB 所在地 · 中国') : pick(location.region, regionNames[location.region])}</span>
         <ul>${eventLinks}</ul>
       </div>
     `;
 
+  };
+
+  groupedLocations.forEach((location) => {
+    const isBase = location.city === baseCity;
     const marker = window.L.marker(location.coordinates, {
       icon: isBase ? baseMarkerIcon : markerIcon,
       zIndexOffset: isBase ? 1000 : 0
     })
       .addTo(map)
-      .bindPopup(popupContent, { closeButton: false, offset: [0, -4] });
+      .bindPopup(buildPopup(location), { closeButton: false, offset: [0, -4] });
 
     marker.on('click', () => {
       setActiveLocation(location.city);
@@ -220,6 +245,14 @@
     markerByCity.set(location.city, marker);
   });
 
+  document.addEventListener('site-language-change', () => {
+    labelZoom();
+    for (const location of groupedLocations) {
+      markerByCity.get(location.city)?.setPopupContent(buildPopup(location));
+    }
+    const baseLabel = mapElement.querySelector('.activity-base-label');
+    if (baseLabel) baseLabel.textContent = pick('Zhuhai base', '珠海');
+  });
   setActiveLocation(baseCity);
 
   mapElement.addEventListener('click', (event) => {
@@ -230,7 +263,7 @@
   });
 
   if (statusElement) {
-    statusElement.textContent = 'Zhuhai base connected to 9 activity cities. Drag to explore and use +/− to zoom.';
+    write(statusElement, 'Zhuhai base connected to 9 activity cities. Drag to explore and use +/− to zoom.', '地图从珠海连到另外 9 座城市。拖动地图或用 +/− 缩放，点击标记查看活动。');
   }
 
   window.setTimeout(() => map.invalidateSize(), 0);

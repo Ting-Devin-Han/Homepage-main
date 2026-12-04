@@ -16,7 +16,7 @@
 
     cards.forEach((card) => {
       const tags = Array.from(card.querySelectorAll('.tag')).map((tag) =>
-        tag.textContent.toLowerCase().trim().replace(/^#/, '')
+        (tag.dataset.filterTag || tag.textContent).toLowerCase().trim().replace(/^#/, '')
       );
       const show =
         (category === 'all' || tags.includes(category)) &&
@@ -33,7 +33,8 @@
         emptyNote = document.createElement('p');
         emptyNote.id = 'no-result-note';
         emptyNote.className = 'filter-empty-note';
-        emptyNote.textContent = 'No projects match the current filters.';
+        if (window.siteLanguage) window.siteLanguage.setText(emptyNote, 'No projects match the current filters.', '没有符合条件的存档项目。');
+        else emptyNote.textContent = 'No projects match the current filters.';
         grid.insertAdjacentElement('afterend', emptyNote);
       }
     } else if (emptyNote) {

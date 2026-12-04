@@ -1,67 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Interactive Research Showcase | Ting Han</title>
-  <meta name="description" content="Interactive research platforms and digital experiences by Ting Han and collaborators." />
+  <title data-en="Interactive Research Showcase | Ting Han">互动成果展示｜韩汀</title>
+  <meta name="description" content="浏览韩汀与合作者开发的交互式研究平台和三维演示。" data-en-content="Interactive research platforms and digital experiences by Ting Han and collaborators." />
   <link rel="stylesheet" href="style.css?v=20260824f" />
   <link rel="stylesheet" href="theme.css?v=20260829f" />
+  <link rel="stylesheet" href="site-language.css?v=2" />
+  <script src="site-language.js?v=2" defer></script>
 </head>
 <body class="showcase-page">
   <header>
     <div class="logo">3DAILab Ting Han</div>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="showcase.html" class="active" aria-current="page">Showcase</a>
-      <a href="act.html">Activities</a>
-      <a href="partners.html">Partners</a>
+    <nav class="nav-links" aria-label="网站导航" data-en-aria="Primary">
+      <a href="index.html" data-en="Home">首页</a>
+      <a href="research.html" data-en="Research">科研</a>
+      <a href="showcase.html" class="active" aria-current="page" data-en="Showcase">成果展示</a>
+      <a href="act.html" data-en="Activities">学术活动</a>
+      <a href="partners.html" data-en="Partners">合作伙伴</a>
     </nav>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="header-actions">      <button class="site-language-toggle" id="site-language-toggle" type="button" hidden><span lang="en">EN</span></button>      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="切换导航菜单" data-en-aria="Toggle navigation" aria-expanded="false">☰</button>    </div>
   </header>
 
   <main class="showcase-main">
-    <section class="showcase-list" aria-label="Interactive research projects">
+    <section class="showcase-list" aria-label="交互式研究项目" data-en-aria="Interactive research projects">
       <article class="showcase-card showcase-card--holoworld">
         <div class="showcase-card-head">
           <div>
-            <p class="showcase-index">01 / GENERATIVE 3D WORLD</p>
+            <p class="showcase-index" data-en="01 / GENERATIVE 3D WORLD">01 / 三维世界生成</p>
             <h2>HoloWorld</h2>
           </div>
-          <span class="showcase-live"><i aria-hidden="true"></i> Core demo</span>
+          <span class="showcase-live"><i aria-hidden="true"></i> <span data-en="Core demo">核心演示</span></span>
         </div>
 
         <div class="showcase-browser">
           <div class="showcase-browser-bar" aria-hidden="true">
             <span class="showcase-browser-dots"><i></i><i></i><i></i></span>
-            <span class="showcase-domain">holoworld-demo-explorer · autonomous roam</span>
+            <span class="showcase-domain" data-en="holoworld-demo-explorer · autonomous roam">holoworld-demo-explorer · 自动漫游</span>
             <span class="showcase-browser-code">HW / EXPLORE</span>
           </div>
           <div class="showcase-preview showcase-preview--holoworld">
             <img
               class="showcase-preview-media"
               src="images/showcase/holoworld-explorer-roam.webp"
-              alt="Looping aerial roam between linked interiors in the HoloWorld Explorer Minecraft city"
+              alt="HoloWorld Explorer 演示：飞越城市并穿行于相连的室内空间" data-en-alt="Looping aerial roam between linked interiors in the HoloWorld Explorer Minecraft city"
               loading="eager"
               fetchpriority="high"
             />
-            <span class="showcase-preview-scope">Free exploration · aerial fly-through · linked interiors</span>
+            <span class="showcase-preview-scope" data-en="Free exploration · aerial fly-through · linked interiors">自由探索 · 空中漫游 · 室内外连通</span>
           </div>
         </div>
 
         <div class="showcase-card-body">
           <div>
-            <h3>Unified indoor–outdoor urban world generation</h3>
-            <p>A continuously evolving cross-scale world context connects cities, blocks, buildings, and interiors into one coherent 3D urban world.</p>
+            <h3 data-en="Unified indoor–outdoor urban world generation">把室内外连起来的三维城市</h3>
+            <p data-en="A continuously evolving cross-scale world context connects cities, blocks, buildings, and interiors into one coherent 3D urban world.">从城市到街区，从建筑外部到室内，HoloWorld 把不同尺度的空间连成一个可以连续探索的三维世界。</p>
           </div>
           <div class="showcase-card-actions">
-            <div class="showcase-tags" aria-label="Project topics">
-              <span>3D Generation</span>
-              <span>Urban AI</span>
-              <span>World Model</span>
+            <div class="showcase-tags" aria-label="项目主题" data-en-aria="Project topics">
+              <span data-en="3D Generation">三维生成</span>
+              <span data-en="Urban AI">城市人工智能</span>
+              <span data-en="World Model">世界模型</span>
             </div>
-            <a class="showcase-launch" href="https://huangxb326.github.io/HoloWorld/" target="_blank" rel="noopener">Launch project <span aria-hidden="true">↗</span></a>
+            <a class="showcase-launch" href="https://huangxb326.github.io/HoloWorld/" target="_blank" rel="noopener"><span data-en="Launch project">打开项目</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -69,10 +71,10 @@
       <article class="showcase-card showcase-card--atlas">
         <div class="showcase-card-head">
           <div>
-            <p class="showcase-index">02 / GLOBAL HEALTH INTELLIGENCE</p>
+            <p class="showcase-index" data-en="02 / GLOBAL HEALTH INTELLIGENCE">02 / 全球心理健康</p>
             <h2>MIND ATLAS</h2>
           </div>
-          <span class="showcase-live"><i aria-hidden="true"></i> Core view</span>
+          <span class="showcase-live"><i aria-hidden="true"></i> <span data-en="Core view">主要视图</span></span>
         </div>
 
         <div class="showcase-browser">
@@ -84,27 +86,27 @@
           <div class="showcase-preview showcase-preview--atlas">
             <iframe
               src="https://ting-devin-han.github.io/mind-atlas-global-burden/#/"
-              title="Live preview of the MIND ATLAS global mental-health burden observatory"
+              title="MIND ATLAS 全球心理健康负担图谱预览" data-en-title="Live preview of the MIND ATLAS global mental-health burden observatory"
               loading="lazy"
               scrolling="no"
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
-            <span class="showcase-preview-scope">Global atlas · key indicators · spatial pattern</span>
+            <span class="showcase-preview-scope" data-en="Global atlas · key indicators · spatial pattern">全球地图 · 核心指标 · 空间分布</span>
           </div>
         </div>
 
         <div class="showcase-card-body">
           <div>
-            <h3>An interactive atlas of global mental-health burden</h3>
-            <p>Explore observed trends across 200 countries and territories, compare fatal and non-fatal outcomes, and examine conditional scenarios through 2030.</p>
+            <h3 data-en="An interactive atlas of global mental-health burden">全球心理健康负担图谱</h3>
+            <p data-en="Explore observed trends across 200 countries and territories, compare fatal and non-fatal outcomes, and examine conditional scenarios through 2030.">在地图上查看 200 个国家和地区的心理健康负担如何变化，对比致死与非致死结局，并探索不同假设下到 2030 年的可能走向。</p>
           </div>
           <div class="showcase-card-actions">
-            <div class="showcase-tags" aria-label="Project topics">
-              <span>Data Atlas</span>
-              <span>Global Health</span>
-              <span>2030 Scenarios</span>
+            <div class="showcase-tags" aria-label="项目主题" data-en-aria="Project topics">
+              <span data-en="Data Atlas">数据图谱</span>
+              <span data-en="Global Health">全球健康</span>
+              <span data-en="2030 Scenarios">2030 年情景</span>
             </div>
-            <a class="showcase-launch" href="https://ting-devin-han.github.io/mind-atlas-global-burden/#/" target="_blank" rel="noopener">Launch project <span aria-hidden="true">↗</span></a>
+            <a class="showcase-launch" href="https://ting-devin-han.github.io/mind-atlas-global-burden/#/" target="_blank" rel="noopener"><span data-en="Launch project">打开项目</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -112,41 +114,41 @@
       <article class="showcase-card showcase-card--gba">
         <div class="showcase-card-head">
           <div>
-            <p class="showcase-index">03 / URBAN FUNCTION MAPPING</p>
+            <p class="showcase-index" data-en="03 / URBAN FUNCTION MAPPING">03 / 城市建筑功能制图</p>
             <h2>GBA-UBF</h2>
           </div>
-          <span class="showcase-live"><i aria-hidden="true"></i> Core scope</span>
+          <span class="showcase-live"><i aria-hidden="true"></i> <span data-en="Core scope">主要内容</span></span>
         </div>
 
         <div class="showcase-browser">
           <div class="showcase-browser-bar" aria-hidden="true">
             <span class="showcase-browser-dots"><i></i><i></i><i></i></span>
-            <span class="showcase-domain">gz-3d-city.vercel.app · autonomous roam</span>
+            <span class="showcase-domain" data-en="gz-3d-city.vercel.app · autonomous roam">gz-3d-city.vercel.app · 自动漫游</span>
             <span class="showcase-browser-code">GBA / EXPLORE</span>
           </div>
           <div class="showcase-preview showcase-preview--gba">
             <img
               class="showcase-preview-media"
               src="images/showcase/gba-ubf-city-roam.webp?v=20260829b"
-              alt="Looping aerial roam across classified building functions in the GBA-UBF 3D city"
+              alt="在 GBA-UBF 三维城市中俯瞰各类建筑的功能分布" data-en-alt="Looping aerial roam across classified building functions in the GBA-UBF 3D city"
               loading="lazy"
             />
-            <span class="showcase-preview-scope">3D city · building functions · orbital fly-through</span>
+            <span class="showcase-preview-scope" data-en="3D city · building functions · orbital fly-through">三维城市 · 建筑功能 · 环绕飞行</span>
           </div>
         </div>
 
         <div class="showcase-card-body">
           <div>
-            <h3>Exploring the invisible structure of urban building functions</h3>
-            <p>An immersive 3D city experience for exploring large-scale, fine-grained building-function patterns across the Greater Bay Area.</p>
+            <h3 data-en="Exploring the invisible structure of urban building functions">从单栋建筑看懂城市功能</h3>
+            <p data-en="An immersive 3D city experience for exploring large-scale, fine-grained building-function patterns across the Greater Bay Area.">在同一个三维场景里，既能看粤港澳大湾区的建筑功能格局，也能放大到单栋建筑，查看它的用途。</p>
           </div>
           <div class="showcase-card-actions">
-            <div class="showcase-tags" aria-label="Project topics">
-              <span>3D City</span>
-              <span>Building Function</span>
-              <span>Greater Bay Area</span>
+            <div class="showcase-tags" aria-label="项目主题" data-en-aria="Project topics">
+              <span data-en="3D City">三维城市</span>
+              <span data-en="Building Function">建筑功能</span>
+              <span data-en="Greater Bay Area">粤港澳大湾区</span>
             </div>
-            <a class="showcase-launch" href="https://gz-3d-city.vercel.app/" target="_blank" rel="noopener">Launch project <span aria-hidden="true">↗</span></a>
+            <a class="showcase-launch" href="https://gz-3d-city.vercel.app/" target="_blank" rel="noopener"><span data-en="Launch project">打开项目</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -154,7 +156,7 @@
   </main>
 
   <footer>
-    <p>&copy; 3DAI Lab Ting Han. All rights reserved.</p>
+    <p data-en="© 3DAI Lab Ting Han. All rights reserved.">© 3DAI Lab Ting Han。保留所有权利。</p>
   </footer>
 
   <script src="theme-effects.js?v=20260825b"></script>
