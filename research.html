@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ting Han's Publications</title>
+  <title data-zh="韩汀的论文成果">Ting Han's Publications</title>
   <link rel="stylesheet" href="style.css?v=20260824f" />
   <link rel="stylesheet" href="theme.css?v=20260829f" />
+  <link rel="stylesheet" href="site-language.css?v=1" />
+  <script src="site-language.js?v=1" defer></script>
 </head>
 <body>
     <header>
         <div class="logo">3DAILab Ting Han</div>
         <nav class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="research.html" class="active" aria-current="page">Research</a>
-          <a href="showcase.html">Showcase</a>
-          <a href="act.html">Activities</a>
-          <a href="partners.html">Partners</a>
+          <a href="index.html" data-zh="首页">Home</a>
+          <a href="research.html" class="active" aria-current="page" data-zh="科研">Research</a>
+          <a href="showcase.html" data-zh="成果展示">Showcase</a>
+          <a href="act.html" data-zh="学术活动">Activities</a>
+          <a href="partners.html" data-zh="合作伙伴">Partners</a>
 
         </nav>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="header-actions">
+      <button class="site-language-toggle" id="site-language-toggle" type="button" hidden><span lang="zh-CN">中文</span></button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" data-zh-aria="切换导航菜单" aria-expanded="false">☰</button>
+    </div>
       </header>
 
       <main>
-    <section id="filter-panel" aria-label="Publication filters">
+    <section id="filter-panel" aria-label="Publication filters" data-zh-aria="论文筛选">
       <div class="filter-group">
-        <label for="yearFilter">Year</label>
+        <label for="yearFilter" data-zh="年份">Year</label>
         <select id="yearFilter">
-          <option value="all">All years</option>
+          <option value="all" data-zh="全部年份">All years</option>
           <option value="2026">2026</option>
           <option value="2025">2025</option>
           <option value="2024">2024</option>
@@ -35,28 +40,28 @@
       </div>
 
       <div class="filter-group">
-        <label for="typeFilter">Type</label>
+        <label for="typeFilter" data-zh="类型">Type</label>
         <select id="typeFilter">
-          <option value="all">All types</option>
-          <option value="journal">Journal</option>
-          <option value="conference">Conference</option>
-          <option value="workshop">Workshop</option>
+          <option value="all" data-zh="全部类型">All types</option>
+          <option value="journal" data-zh="期刊">Journal</option>
+          <option value="conference" data-zh="会议">Conference</option>
+          <option value="workshop" data-zh="研讨会">Workshop</option>
         </select>
       </div>
 
       <div class="filter-group search-box">
-        <label for="searchInput">Search</label>
-        <input type="search" id="searchInput" placeholder="Title, author, venue or topic" />
+        <label for="searchInput" data-zh="搜索">Search</label>
+        <input type="search" id="searchInput" placeholder="Title, author, venue or topic" data-zh-placeholder="按题名、作者、发表刊会或主题搜索" />
       </div>
 
       <div class="filter-actions">
-        <button id="applyFilters" class="submit-button" type="button">Apply</button>
-        <button id="resetFilters" class="reset-button" type="button">Reset</button>
+        <button id="applyFilters" class="submit-button" type="button" data-zh="应用">Apply</button>
+        <button id="resetFilters" class="reset-button" type="button" data-zh="重置">Reset</button>
       </div>
     </section>
         <div class="container" data-year="2026">
         <h2 class="year-heading">2026</h2>
-        <section class="research-grid">
+        <section class="research-grid" lang="en">
           <a class="research-card">
             <div class="project-image-placeholder" role="img" aria-label="CityGrounding project image coming soon">Project image coming soon</div>
             <div class="card-content">
@@ -360,7 +365,7 @@
         </section>
 
         <div class="pub-item">
-          <div class="pub-content">
+          <div class="pub-content" lang="en">
             <h3>Spatially-Weighted CLIP for Street-View Geo-localization</h3>
             <p>Ting Han, Fengjiao Li, Chunsong Chen, Haoling Huang, Yiping Chen*, Meiliu Wu*</p>
             <p><em>Int. Conf. on Geospatial Artificial Intelli., 2026. (Oral)</em></p>
@@ -380,7 +385,7 @@
 
         <div class="container" data-year="2025">
         <h2 class="year-heading">2025</h2>
-        <section class="research-grid">
+        <section class="research-grid" lang="en">
 
           <a class="research-card">
             <img src="images/research_thumbnails/accident.webp" alt="Project Image" />
@@ -687,7 +692,7 @@
             </a>
         </section>
         <div class="pub-item">
-          <div class="pub-content">
+          <div class="pub-content" lang="en">
             <h3>VoxelFlow: 2D Semantic Mask-Guided Voxel Flow for Open-Vocabulary 3D Instance Segmentation</h3>
             <p>Chaolei Wang, Huan Chen, Jin Ma, Ting Han*, Yiping Chen*</p>
             <p><em>International Conference on Cyberworlds, 2025.</em> (Oral)</p>
@@ -709,7 +714,7 @@
 
       <div class="container" data-year="2024">
         <h2 class="year-heading">2024</h2>
-        <section class="research-grid">
+        <section class="research-grid" lang="en">
 
             <a class="research-card">
               <img src="images/research_thumbnails/ASGFormer-animated.webp" alt="Project Image" />
@@ -788,7 +793,7 @@
 
         </section>
         <div class="pub-item">
-          <div class="pub-content">
+          <div class="pub-content" lang="en">
             <h3>NMC3D: Non-overlapping Multi-Camera Calibration based on Sparse 3D Map</h3>
             <p>Changshuai Dai, Ting Han, Yang Luo, Mengyi Wang, Guorong Cai, Jinhe Su, Zheng Gong, Niansheng Liu*</p>
             <p><em>Sensors, 2024.</em> (JCR Q2)</p>
@@ -807,11 +812,11 @@
 
       <div class="container" data-year="2023">
         <h2 class="year-heading">2023</h2>
-        <section class="research-grid">
+        <section class="research-grid" lang="en">
 
         </section>
         <div class="pub-item">
-          <div class="pub-content">
+          <div class="pub-content" lang="en">
             <h3>Semantic Segmentation of City Road Elements from Point Cloud based on Semi-supervised Graph Convolution</h3>
             <p>Yiping Chen, Ting Han, Jun Chen, Hongchao Fan*</p>
             <p><em>Northern Lights Deep Learning Conference Abstracts, 2023.</em></p>
@@ -828,9 +833,9 @@
       </main>
 
   <footer>
-    <p>&copy; 3DAI Lab Ting Han. All rights reserved.</p>
+    <p data-zh="© 3DAI Lab Ting Han。保留所有权利。">&copy; 3DAI Lab Ting Han. All rights reserved.</p>
   </footer>
   <script src="theme-effects.js?v=20260825b"></script>
-  <script src="research.js?v=20260824d"></script>
+  <script src="research.js?v=20261204lang" defer></script>
 </body>
 </html>
