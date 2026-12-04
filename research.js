@@ -52,7 +52,9 @@
         emptyNote = document.createElement('p');
         emptyNote.id = 'no-result-note';
         emptyNote.className = 'filter-empty-note';
-        emptyNote.textContent = 'No publications match the current filters.';
+        if (window.siteLanguage) {
+          window.siteLanguage.setText(emptyNote, 'No publications match the current filters.', '没有符合当前筛选条件的论文。');
+        } else emptyNote.textContent = 'No publications match the current filters.';
         filterPanel.insertAdjacentElement('afterend', emptyNote);
       }
     } else if (emptyNote) {
