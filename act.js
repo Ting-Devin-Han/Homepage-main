@@ -2,11 +2,17 @@ document.addEventListener('DOMContentLoaded', function () {
 const modal = document.getElementById('photo-modal');
 const modalImg = document.getElementById('modal-img');
 const closeBtn = document.querySelector('.modal-close');
+let openImage = null;
+document.addEventListener('site-language-change', () => {
+    if (openImage) modalImg.alt = openImage.alt;
+});
 
 document.querySelectorAll('.photo-frame img, .intro-photo').forEach(img => {
     img.addEventListener('click', function () {
     modal.style.display = "block";
-    modalImg.src = this.src; // or use dataset for original path
+    openImage = this;
+    modalImg.src = this.src;
+    modalImg.alt = this.alt;
     });
 });
 

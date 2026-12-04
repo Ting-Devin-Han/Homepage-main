@@ -4,64 +4,89 @@
   const button = document.getElementById('site-language-toggle');
   if (!button) return;
   const label = button.querySelector('span');
-  const storageKey = 'ting-han-homepage-language';
+  const storageKey = 'ting-han-homepage-language-v2';
+  const localFile = location.protocol === 'file:';
+  const normalize = value => value === 'en' ? 'en' : value === 'zh' || value === 'zh-CN' ? 'zh-CN' : null;
   const translations = new Map();
-  let language = 'en';
-  try {
-    if (localStorage.getItem(storageKey) === 'zh-CN') language = 'zh-CN';
-  } catch (_) { /* Still support switching when storage is unavailable. */ }
+  const dynamic = new WeakMap();
+  let preference = null;
+  let canStore = true;
+  try { preference = normalize(localStorage.getItem(storageKey)); }
+  catch (_) { canStore = false; }
+  const pageLanguage = normalize(new URL(location.href).searchParams.get('lang'));
+  let language = pageLanguage || preference || 'zh-CN';
 
-  function translate(node, entry) {
-    entry[0](node, entry[language === 'zh-CN' ? 2 : 1]);
-  }
-  function addTranslation(node, write, en, zh) {
+  function add(node, write, zh, en) {
     if (!translations.has(node)) translations.set(node, []);
-    translations.get(node).push([write, en, zh]);
+    translations.get(node).push([write, zh, en]);
   }
   const writeText = (node, value) => { node.textContent = value; };
   const writeMarkup = (node, value) => { node.innerHTML = value; };
-
-  document.querySelectorAll('[data-zh]').forEach(node =>
-    addTranslation(node, writeText, node.textContent, node.dataset.zh));
-  // These authored HTML fragments preserve links and emphasis in the bilingual biography.
-  document.querySelectorAll('[data-zh-html]').forEach(node =>
-    addTranslation(node, writeMarkup, node.innerHTML, node.dataset.zhHtml));
-  for (const [selector, name, data] of [
-    ['[data-zh-aria]', 'aria-label', 'zhAria'],
-    ['[data-zh-placeholder]', 'placeholder', 'zhPlaceholder']
+  document.querySelectorAll('[data-en]').forEach(node =>
+    add(node, writeText, node.textContent, node.dataset.en));
+  // Only authored static HTML fragments are registered here.
+  document.querySelectorAll('[data-en-html]').forEach(node =>
+    add(node, writeMarkup, node.innerHTML, node.dataset.enHtml));
+  for (const [suffix, name] of [
+    ['aria', 'aria-label'], ['placeholder', 'placeholder'], ['alt', 'alt'],
+    ['title', 'title'], ['content', 'content']
   ]) {
-    document.querySelectorAll(selector).forEach(node =>
-      addTranslation(node, (element, text) => element.setAttribute(name, text),
-        node.getAttribute(name), node.dataset[data]));
+    const attribute = 'data-en-' + suffix;
+    document.querySelectorAll('[' + attribute + ']').forEach(node =>
+      add(node, (element, text) => element.setAttribute(name, text),
+        node.getAttribute(name), node.getAttribute(attribute)));
+  }
+
+  function updateLocalLinks() {
+    if (!localFile && canStore && !pageLanguage) return;
+    document.querySelectorAll('nav.nav-links a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!/^[\w-]+\.html(?:[?#].*)?$/.test(href)) return;
+      const url = new URL(href, location.href);
+      url.searchParams.set('lang', language === 'en' ? 'en' : 'zh');
+      link.setAttribute('href', url.pathname.split('/').pop() + url.search + url.hash);
+    });
   }
 
   function render() {
     document.documentElement.lang = language;
+    const index = language === 'en' ? 2 : 1;
     for (const [node, entries] of translations) {
       if (!node.isConnected) { translations.delete(node); continue; }
-      for (const entry of entries) translate(node, entry);
+      for (const entry of entries) entry[0](node, entry[index]);
     }
-    const chinese = language === 'zh-CN';
-    label.textContent = chinese ? 'EN' : '中文';
-    label.lang = chinese ? 'en' : 'zh-CN';
-    button.setAttribute('aria-label', chinese ? '切换至英文' : 'Switch to Chinese');
+    const english = language === 'en';
+    label.textContent = english ? '中文' : 'EN';
+    label.lang = english ? 'zh-CN' : 'en';
+    button.setAttribute('aria-label', english ? 'Switch to Chinese' : '切换为英文');
+    updateLocalLinks();
+    document.dispatchEvent(new CustomEvent('site-language-change', { detail: language }));
   }
 
-  // Update dynamic controls without losing their current state when switching language.
   window.siteLanguage = {
+    get current() { return language; },
+    pick(en, zh) { return language === 'en' ? en : zh; },
     setText(node, en, zh) {
-      const entry = [writeText, en, zh];
-      const others = (translations.get(node) || []).filter(item => item[0] !== writeText);
+      if (!node) return;
+      const old = dynamic.get(node);
+      const others = (translations.get(node) || []).filter(item => item !== old);
+      const entry = [writeText, zh, en];
+      dynamic.set(node, entry);
       translations.set(node, [...others, entry]);
-      translate(node, entry);
+      writeText(node, language === 'en' ? en : zh);
     }
   };
-  if (language === 'zh-CN') render();
-  else button.setAttribute('aria-label', 'Switch to Chinese');
+  render();
   button.hidden = false;
   button.addEventListener('click', () => {
     language = language === 'en' ? 'zh-CN' : 'en';
-    try { localStorage.setItem(storageKey, language); } catch (_) {}
+    try { localStorage.setItem(storageKey, language); }
+    catch (_) { canStore = false; }
+    if (localFile || !canStore || pageLanguage) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language === 'en' ? 'en' : 'zh');
+      try { history.replaceState(history.state, '', url); } catch (_) {}
+    }
     render();
   });
 })();

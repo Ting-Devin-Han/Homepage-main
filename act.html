@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ting Han's Activities</title>
+  <title data-en="Ting Han's Activities">学术活动｜韩汀</title>
   <link rel="stylesheet" href="act_style.css" />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4" />
   <link rel="stylesheet" href="theme.css?v=20260829f" />
+  <link rel="stylesheet" href="site-language.css?v=2" />
+  <script src="site-language.js?v=2" defer></script>
 </head>
 <body>
     <header>
         <div class="logo">3DAILab Ting Han</div>
-        <nav class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="research.html">Research</a>
-          <a href="showcase.html">Showcase</a>
-          <a href="act.html" class="active" aria-current="page">Activities</a>
-          <a href="partners.html">Partners</a>
+        <nav class="nav-links" aria-label="网站导航" data-en-aria="Primary">
+          <a href="index.html" data-en="Home">首页</a>
+          <a href="research.html" data-en="Research">科研</a>
+          <a href="showcase.html" data-en="Showcase">成果展示</a>
+          <a href="act.html" class="active" aria-current="page" data-en="Activities">学术活动</a>
+          <a href="partners.html" data-en="Partners">合作伙伴</a>
         </nav>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="header-actions">          <button class="site-language-toggle" id="site-language-toggle" type="button" hidden><span lang="en">EN</span></button>          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="切换导航菜单" data-en-aria="Toggle navigation" aria-expanded="false">☰</button>        </div>
       </header>
 
       <main class="act-main">
@@ -26,8 +28,8 @@
 
           <section class="activity-map-section" aria-labelledby="activity-map-title">
             <div class="activity-map-heading">
-              <p class="activity-map-kicker">Field notes · conferences · collaborations</p>
-              <h1 id="activity-map-title">Activities Around the World</h1>
+              <p class="activity-map-kicker" data-en="Field notes · conferences · collaborations">实地调研 · 会议交流 · 科研合作</p>
+              <h1 id="activity-map-title" data-en="Activities Around the World">学术活动地图</h1>
             </div>
 
             <div class="activity-map-layout">
@@ -36,20 +38,20 @@
                   id="activity-world-map"
                   class="activity-world-map"
                   role="application"
-                  aria-label="Interactive world map of academic activities"
+                  aria-label="学术活动世界地图" data-en-aria="Interactive world map of academic activities"
                   aria-describedby="activity-map-status"
                 ></div>
-                <p id="activity-map-status" class="activity-map-status">Loading activity map…</p>
+                <p id="activity-map-status" class="activity-map-status" data-en="Loading activity map…">正在加载活动地图…</p>
               </div>
 
-              <aside class="activity-location-panel" aria-label="Activity locations">
+              <aside class="activity-location-panel" aria-label="活动地点" data-en-aria="Activity locations">
                 <div class="activity-location-panel-header">
-                  <span>Location index</span>
-                  <strong id="activity-map-summary">10 cities · 11 activities</strong>
+                  <span data-en="Location index">按城市浏览</span>
+                  <strong id="activity-map-summary" data-en="10 cities · 11 activities">10 座城市 · 11 场活动</strong>
                 </div>
                 <div id="activity-location-list" class="activity-location-list"></div>
                 <noscript>
-                  <p class="activity-map-fallback">Enable JavaScript to explore the interactive location map.</p>
+                  <p class="activity-map-fallback" data-en="Enable JavaScript to explore the interactive location map.">启用 JavaScript 后可使用互动地图，也可直接浏览下方相册。</p>
                 </noscript>
               </aside>
             </div>
@@ -58,238 +60,238 @@
           <!-- Photography Section -->
           <section class="gallery-wall">
             <h2 class="section-title">
-              <!-- <span class="emoji">📷</span> --> <span class="text-glow">Gallery Wall</span>
+              <!-- <span class="emoji">📷</span> --> <span class="text-glow" data-en="Gallery Wall">活动相册</span>
               <!-- <span class="subtitle">Scroll to see the moments I've captured through my lens</span> -->
             </h2>
           
             <div class="album-scroll">
 
-                <div class="album">
-                  <h3>📍 Zhengzhou, CHN — April 2026</h3>
+                <div class="album" id="activity-zhengzhou-apr-2026">
+                  <h3 data-en="📍 Zhengzhou, CHN — April 2026">📍 郑州｜2026 年 4 月</h3>
                   <div class="photo-collection">
                     <div class="photo-frame">
-                          <img src="images/act/Zhengzhou/AcademicForumforDoctoralStudents.jpg" alt="Zhengzhou" />
-                          <div class="photo-tag">National Academic Forum for Doctoral Students</div>
+                          <img src="images/act/Zhengzhou/AcademicForumforDoctoralStudents.jpg" alt="全国遥感博士生学术论坛" data-en-alt="National Academic Forum for Doctoral Students" />
+                          <div class="photo-tag" data-en="National Academic Forum for Doctoral Students">全国遥感博士生学术论坛</div>
                         </div>
                       <div class="photo-frame">
-                          <img src="images/act/Zhengzhou/ExcellentPaperAward.jpg" alt="Zhengzhou" />
-                          <div class="photo-tag">Excellent Paper Award</div>
+                          <img src="images/act/Zhengzhou/ExcellentPaperAward.jpg" alt="优秀论文奖" data-en-alt="Excellent Paper Award" />
+                          <div class="photo-tag" data-en="Excellent Paper Award">优秀论文奖</div>
                         </div>
                     <div class="photo-frame">
-                          <img src="images/act/Zhengzhou/Ourphoto.jpg" alt="mypre" />
-                          <div class="photo-tag">Our photo</div>
+                          <img src="images/act/Zhengzhou/Ourphoto.jpg" alt="合影" data-en-alt="Our photo" />
+                          <div class="photo-tag" data-en="Our photo">合影</div>
                         </div>
                     <div class="photo-frame">
-                          <img src="images/act/Zhengzhou/TVNews.jpg" alt="mypre" />
-                          <div class="photo-tag">TV News</div>
+                          <img src="images/act/Zhengzhou/TVNews.jpg" alt="电视新闻报道" data-en-alt="TV News" />
+                          <div class="photo-tag" data-en="TV News">电视新闻报道</div>
                         </div>
                     <div class="photo-frame">
-                          <img src="images/act/Zhengzhou/AttendtheConference.jpg" alt="mypre" />
-                          <div class="photo-tag">Attend the Conference</div>
+                          <img src="images/act/Zhengzhou/AttendtheConference.jpg" alt="会议现场" data-en-alt="Attend the Conference" />
+                          <div class="photo-tag" data-en="Attend the Conference">会议现场</div>
                         </div>
                     <div class="photo-frame">
-                          <img src="images/act/Zhengzhou/TheCompetition.jpg" alt="mypre" />
-                          <div class="photo-tag">The Competition</div>
+                          <img src="images/act/Zhengzhou/TheCompetition.jpg" alt="竞赛现场" data-en-alt="The Competition" />
+                          <div class="photo-tag" data-en="The Competition">竞赛现场</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Minneapolis, USA — November 2025</h3>
+                <div class="album" id="activity-minneapolis-nov-2025">
+                  <h3 data-en="📍 Minneapolis, USA — November 2025">📍 明尼阿波利斯｜2025 年 11 月</h3>
                   <div class="photo-collection">
                     <div class="photo-frame">
-                          <img src="images/act/sigspatial.jpg" alt="sigspatial" />
+                          <img src="images/act/sigspatial.jpg" alt="ACM SIGSPATIAL" data-en-alt="ACM SIGSPATIAL" />
                           <div class="photo-tag">ACM SIGSPATIAL</div>
                         </div>
                       <div class="photo-frame">
-                          <img src="images/act/minsota.jpg" alt="minsota" />
-                          <div class="photo-tag">Data Science Seminar</div>
+                          <img src="images/act/minsota.jpg" alt="数据科学研讨会" data-en-alt="Data Science Seminar" />
+                          <div class="photo-tag" data-en="Data Science Seminar">数据科学研讨会</div>
                         </div>
                     <div class="photo-frame">
-                          <img src="images/act/sigspatial_mypre.jpg" alt="mypre" />
-                          <div class="photo-tag">My presentation</div>
+                          <img src="images/act/sigspatial_mypre.jpg" alt="我的报告" data-en-alt="My presentation" />
+                          <div class="photo-tag" data-en="My presentation">我的报告</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Beijing, CHN — September 2025</h3>
+                <div class="album" id="activity-beijing-sep-2025">
+                  <h3 data-en="📍 Beijing, CHN — September 2025">📍 北京｜2025 年 9 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Beijing/1.jpg" alt="LARS" />
-                          <div class="photo-tag">Our photo</div>
+                          <img src="images/act/Beijing/1.jpg" alt="合影" data-en-alt="Our photo" />
+                          <div class="photo-tag" data-en="Our photo">合影</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Zhuhai, CHN — August 2025</h3>
+                <div class="album" id="activity-zhuhai-aug-2025">
+                  <h3 data-en="📍 Zhuhai, CHN — August 2025">📍 珠海｜2025 年 8 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/ZhuhaiFilip/1.jpg" alt="Filip" />
-                          <div class="photo-tag">Talk by Prof. Filip</div>
+                          <img src="images/act/ZhuhaiFilip/1.jpg" alt="Filip 教授作报告" data-en-alt="Talk by Prof. Filip" />
+                          <div class="photo-tag" data-en="Talk by Prof. Filip">Filip 教授作报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/ZhuhaiFilip/2.jpg" alt="Filip" />
-                          <div class="photo-tag">Our photo</div>
+                          <img src="images/act/ZhuhaiFilip/2.jpg" alt="合影" data-en-alt="Our photo" />
+                          <div class="photo-tag" data-en="Our photo">合影</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Brisbane, AUS — August 2025</h3>
+                <div class="album" id="activity-brisbane-aug-2025">
+                  <h3 data-en="📍 Brisbane, AUS — August 2025">📍 布里斯班｜2025 年 8 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Brisbane/1.jpg" alt="IGARSS2025" />
-                          <div class="photo-tag">Our photo in IGARSS 2025</div>
+                          <img src="images/act/Brisbane/1.jpg" alt="IGARSS 2025 合影" data-en-alt="Our photo in IGARSS 2025" />
+                          <div class="photo-tag" data-en="Our photo in IGARSS 2025">IGARSS 2025 合影</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Brisbane/2.jpg" alt="IGARSS2025" />
-                          <div class="photo-tag">Opening Remarks by Prof. Xiuping Jia</div>
+                          <img src="images/act/Brisbane/2.jpg" alt="Xiuping Jia 教授致开幕辞" data-en-alt="Opening Remarks by Prof. Xiuping Jia" />
+                          <div class="photo-tag" data-en="Opening Remarks by Prof. Xiuping Jia">Xiuping Jia 教授致开幕辞</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Brisbane/3.jpg" alt="IGARSS2025" />
-                          <div class="photo-tag">My presentation in</div>
+                          <img src="images/act/Brisbane/3.jpg" alt="我的会议报告" data-en-alt="My presentation in" />
+                          <div class="photo-tag" data-en="My presentation in">我的会议报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Brisbane/4.jpg" alt="IGARSS2025" />
-                          <div class="photo-tag">GeoPitch competition</div>
+                          <img src="images/act/Brisbane/4.jpg" alt="GeoPitch 竞赛" data-en-alt="GeoPitch competition" />
+                          <div class="photo-tag" data-en="GeoPitch competition">GeoPitch 竞赛</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Brisbane/5.jpg" alt="IGARSS2025" />
-                          <div class="photo-tag">Our photo in IGARSS 2025</div>
+                          <img src="images/act/Brisbane/5.jpg" alt="IGARSS 2025 合影" data-en-alt="Our photo in IGARSS 2025" />
+                          <div class="photo-tag" data-en="Our photo in IGARSS 2025">IGARSS 2025 合影</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Guangzhou, CHN — July 2025</h3>
+                <div class="album" id="activity-guangzhou-jul-2025">
+                  <h3 data-en="📍 Guangzhou, CHN — July 2025">📍 广州｜2025 年 7 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Guangzhou/1.jpg" alt="HKUST-GZ" />
-                          <div class="photo-tag">Seminar by Prof. Song Gao and Prof. Weiming Huang</div>
+                          <img src="images/act/Guangzhou/1.jpg" alt="Song Gao 教授和 Weiming Huang 教授的研讨报告" data-en-alt="Seminar by Prof. Song Gao and Prof. Weiming Huang" />
+                          <div class="photo-tag" data-en="Seminar by Prof. Song Gao and Prof. Weiming Huang">Song Gao 教授和 Weiming Huang 教授的研讨报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Guangzhou/2.jpg" alt="HKUST-GZ" />
-                          <div class="photo-tag">Our photo in HKUST-GZ</div>
+                          <img src="images/act/Guangzhou/2.jpg" alt="在香港科技大学（广州）合影" data-en-alt="Our photo in HKUST-GZ" />
+                          <div class="photo-tag" data-en="Our photo in HKUST-GZ">在香港科技大学（广州）合影</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Shenzhen, CHN — July 2025</h3>
+                <div class="album" id="activity-shenzhen-jul-2025">
+                  <h3 data-en="📍 Shenzhen, CHN — July 2025">📍 深圳｜2025 年 7 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Shenzhen/1.jpg" alt="ChinaSI" />
+                          <img src="images/act/Shenzhen/1.jpg" alt="ChinaSI" data-en-alt="ChinaSI" />
                           <div class="photo-tag">ChinaSI</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Shenzhen/2.jpg" alt="ChinaSI" />
-                          <div class="photo-tag">Opening Remarks by Prof. Cheng Wang</div>
+                          <img src="images/act/Shenzhen/2.jpg" alt="Cheng Wang 教授致开幕辞" data-en-alt="Opening Remarks by Prof. Cheng Wang" />
+                          <div class="photo-tag" data-en="Opening Remarks by Prof. Cheng Wang">Cheng Wang 教授致开幕辞</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Shenzhen/3.jpg" alt="ChinaSI" />
-                          <div class="photo-tag">Our photo in ChinaSI 2025</div>
+                          <img src="images/act/Shenzhen/3.jpg" alt="ChinaSI 2025 合影" data-en-alt="Our photo in ChinaSI 2025" />
+                          <div class="photo-tag" data-en="Our photo in ChinaSI 2025">ChinaSI 2025 合影</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 HongKong, CHN — July 2025</h3>
+                <div class="album" id="activity-hong-kong-jul-2025">
+                  <h3 data-en="📍 HongKong, CHN — July 2025">📍 香港｜2025 年 7 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Hongkong/1.jpg" alt="PolyU" />
-                          <div class="photo-tag">Presentation by Prof. Qihao Weng</div>
+                          <img src="images/act/Hongkong/1.jpg" alt="Qihao Weng 教授作报告" data-en-alt="Presentation by Prof. Qihao Weng" />
+                          <div class="photo-tag" data-en="Presentation by Prof. Qihao Weng">Qihao Weng 教授作报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Hongkong/2.jpg" alt="PolyU" />
-                          <div class="photo-tag">Presentation by Prof. Yu Liu</div>
+                          <img src="images/act/Hongkong/2.jpg" alt="Yu Liu 教授作报告" data-en-alt="Presentation by Prof. Yu Liu" />
+                          <div class="photo-tag" data-en="Presentation by Prof. Yu Liu">Yu Liu 教授作报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Hongkong/3.jpg" alt="PolyU" />
-                          <div class="photo-tag">Presentation by Prof. Yu Liu</div>
+                          <img src="images/act/Hongkong/3.jpg" alt="Yu Liu 教授作报告" data-en-alt="Presentation by Prof. Yu Liu" />
+                          <div class="photo-tag" data-en="Presentation by Prof. Yu Liu">Yu Liu 教授作报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Hongkong/4.jpg" alt="PolyU" />
-                          <div class="photo-tag">Presentation by Prof. Meiliu Wu</div>
+                          <img src="images/act/Hongkong/4.jpg" alt="Meiliu Wu 教授作报告" data-en-alt="Presentation by Prof. Meiliu Wu" />
+                          <div class="photo-tag" data-en="Presentation by Prof. Meiliu Wu">Meiliu Wu 教授作报告</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Hongkong/5.jpg" alt="PolyU" />
-                          <div class="photo-tag">Campus of PolyU</div>
+                          <img src="images/act/Hongkong/5.jpg" alt="香港理工大学校园" data-en-alt="Campus of PolyU" />
+                          <div class="photo-tag" data-en="Campus of PolyU">香港理工大学校园</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Hangzhou, CHN — July 2025</h3>
+                <div class="album" id="activity-hangzhou-jul-2025">
+                  <h3 data-en="📍 Hangzhou, CHN — July 2025">📍 杭州｜2025 年 7 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Hangzhou/IEEE SA WG.jpg" alt="SA" />
-                          <div class="photo-tag">IEEE SA WG</div>
+                          <img src="images/act/Hangzhou/IEEE SA WG.jpg" alt="IEEE 标准协会工作组" data-en-alt="IEEE SA WG" />
+                          <div class="photo-tag" data-en="IEEE SA WG">IEEE 标准协会工作组</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Hangzhou/Welcome to Hangzhou.jpg" alt="SA" />
-                          <div class="photo-tag">Welcome to Hangzhou</div>
+                          <img src="images/act/Hangzhou/Welcome to Hangzhou.jpg" alt="杭州会场" data-en-alt="Welcome to Hangzhou" />
+                          <div class="photo-tag" data-en="Welcome to Hangzhou">杭州会场</div>
                         </div>
                   </div>
                 </div>
 
-                <div class="album">
-                  <h3>📍 Zhuhai, CHN — June 2025</h3>
+                <div class="album" id="activity-zhuhai-jun-2025">
+                  <h3 data-en="📍 Zhuhai, CHN — June 2025">📍 珠海｜2025 年 6 月</h3>
                   <div class="photo-collection">
                       <div class="photo-frame">
-                          <img src="images/act/Zhuhai/our_3DAI.jpg" alt="valse" />
-                          <div class="photo-tag">Our photo in VALSE 2025</div>
+                          <img src="images/act/Zhuhai/our_3DAI.jpg" alt="VALSE 2025 合影" data-en-alt="Our photo in VALSE 2025" />
+                          <div class="photo-tag" data-en="Our photo in VALSE 2025">VALSE 2025 合影</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Zhuhai/our_SCI.jpg" alt="valse" />
-                          <div class="photo-tag">Our photo in VALSE 2025</div>
+                          <img src="images/act/Zhuhai/our_SCI.jpg" alt="VALSE 2025 合影" data-en-alt="Our photo in VALSE 2025" />
+                          <div class="photo-tag" data-en="Our photo in VALSE 2025">VALSE 2025 合影</div>
                         </div>
                         <div class="photo-frame">
-                          <img src="images/act/Zhuhai/Robot.jpg" alt="valse" />
-                          <div class="photo-tag">Unitree Robotics</div>
+                          <img src="images/act/Zhuhai/Robot.jpg" alt="宇树机器人" data-en-alt="Unitree Robotics" />
+                          <div class="photo-tag" data-en="Unitree Robotics">宇树机器人</div>
                         </div>
                   </div>
                 </div>
 
-              <div class="album">
-                <h3>📍 Dubai, UAE — April 2025</h3>
+              <div class="album" id="activity-dubai-apr-2025">
+                <h3 data-en="📍 Dubai, UAE — April 2025">📍 迪拜｜2025 年 4 月</h3>
                 <div class="photo-collection">
                     <div class="photo-frame">
-                        <img src="images/act/Dubai/04.jpg" alt="Dubai" />
+                        <img src="images/act/Dubai/04.jpg" alt="ISPRS GSW 2025" data-en-alt="ISPRS GSW 2025" />
                         <div class="photo-tag">ISPRS GSW 2025</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/03.jpg" alt="Dubai" />
+                        <img src="images/act/Dubai/03.jpg" alt="ISPRS GSW 2025" data-en-alt="ISPRS GSW 2025" />
                         <div class="photo-tag">ISPRS GSW 2025</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/02.jpg" alt="Dubai" />
-                        <div class="photo-tag">Opening Ceremony</div>
+                        <img src="images/act/Dubai/02.jpg" alt="开幕式" data-en-alt="Opening Ceremony" />
+                        <div class="photo-tag" data-en="Opening Ceremony">开幕式</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/05.jpg" alt="Dubai" />
-                        <div class="photo-tag">Prof. Deren Li's Keynote</div>
+                        <img src="images/act/Dubai/05.jpg" alt="李德仁教授作主旨报告" data-en-alt="Prof. Deren Li's Keynote" />
+                        <div class="photo-tag" data-en="Prof. Deren Li's Keynote">李德仁教授作主旨报告</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/08.jpg" alt="Dubai" />
-                        <div class="photo-tag">Prof. Hongchao Fan</div>
+                        <img src="images/act/Dubai/08.jpg" alt="Hongchao Fan 教授" data-en-alt="Prof. Hongchao Fan" />
+                        <div class="photo-tag" data-en="Prof. Hongchao Fan">Hongchao Fan 教授</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/06.jpg" alt="Dubai" />
-                        <div class="photo-tag">Prof. Xian Guo</div>
+                        <img src="images/act/Dubai/06.jpg" alt="Xian Guo 教授" data-en-alt="Prof. Xian Guo" />
+                        <div class="photo-tag" data-en="Prof. Xian Guo">Xian Guo 教授</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/07.jpg" alt="Dubai" />
-                        <div class="photo-tag">Ours</div>
+                        <img src="images/act/Dubai/07.jpg" alt="合影" data-en-alt="Ours" />
+                        <div class="photo-tag" data-en="Ours">合影</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/01.jpg" alt="Dubai" />
-                        <div class="photo-tag">Burj Al Arab Hotel</div>
+                        <img src="images/act/Dubai/01.jpg" alt="迪拜帆船酒店" data-en-alt="Burj Al Arab Hotel" />
+                        <div class="photo-tag" data-en="Burj Al Arab Hotel">迪拜帆船酒店</div>
                       </div>
                       <div class="photo-frame">
-                        <img src="images/act/Dubai/10.jpg" alt="Dubai" />
-                        <div class="photo-tag">Sheikh Zayed BinSultan Nahyan Mosque</div>
+                        <img src="images/act/Dubai/10.jpg" alt="谢赫扎耶德大清真寺" data-en-alt="Sheikh Zayed BinSultan Nahyan Mosque" />
+                        <div class="photo-tag" data-en="Sheikh Zayed BinSultan Nahyan Mosque">谢赫扎耶德大清真寺</div>
                       </div>
                 </div>
               </div>
@@ -307,7 +309,7 @@
       
 
       <footer>
-        <p>&copy; 3DAI Lab Ting Han. All rights reserved.</p>
+        <p data-en="© 3DAI Lab Ting Han. All rights reserved.">© 3DAI Lab Ting Han。保留所有权利。</p>
       </footer>
       <!-- <script src="misc.js"></script> -->
       
@@ -317,8 +319,8 @@
       </div>
 
       <script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
-      <script src="activity-map.js?v=20260825b"></script>
+      <script src="activity-map.js?v=20261204b" defer></script>
       <script src="theme-effects.js?v=20260825b"></script>
-      <script src="act.js"></script>
+      <script src="act.js?v=20261204b"></script>
     </body>
     </html>

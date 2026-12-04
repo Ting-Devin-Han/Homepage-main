@@ -1,32 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Archived Experiences</title>
+  <title data-en="Archived Experiences">经历存档</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="theme.css?v=20260829f" />
+  <link rel="stylesheet" href="site-language.css?v=2" />
+  <script src="site-language.js?v=2" defer></script>
 </head>
 <body>
     <header>
-        <div class="logo">Archived Page</div>
-        <nav class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="research.html">Research</a>
-          <a href="showcase.html">Showcase</a>
-          <a href="act.html">Activities</a>
-          <a href="partners.html">Partners</a>
+        <div class="logo" data-en="Archived Page">存档页面</div>
+        <nav class="nav-links" aria-label="网站导航" data-en-aria="Primary">
+          <a href="index.html" data-en="Home">首页</a>
+          <a href="research.html" data-en="Research">科研</a>
+          <a href="showcase.html" data-en="Showcase">成果展示</a>
+          <a href="act.html" data-en="Activities">学术活动</a>
+          <a href="partners.html" data-en="Partners">合作伙伴</a>
         </nav>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="header-actions">          <button class="site-language-toggle" id="site-language-toggle" type="button" hidden><span lang="en">EN</span></button>          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="切换导航菜单" data-en-aria="Toggle navigation" aria-expanded="false">☰</button>        </div>
       </header>
 
     <main>
-        <p class="legacy-notice">This legacy page is archived and is not part of Ting Han's current profile.</p>
+        <p class="legacy-notice" data-en="This legacy page is archived and is not part of Ting Han's current profile.">此页为旧版存档，不是韩汀现行主页的一部分。</p>
 
     </main>
 
     <footer>
-    <p>Archived legacy page.</p>
+    <p data-en="Archived legacy page.">旧版页面，仅供查阅。</p>
     </footer>
 
     <script src="theme-effects.js?v=20260825b"></script>
