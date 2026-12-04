@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Ting Han's Homepage</title>
+  <title data-zh="韩汀的学术主页">Welcome to Ting Han's Homepage</title>
   <link rel="stylesheet" href="style.css?v=20260824f" />
   <link rel="stylesheet" href="theme.css?v=20260829f" />
+  <link rel="stylesheet" href="site-language.css?v=1" />
+  <script src="site-language.js?v=1" defer></script>
 </head>
 <body>
   <header>
     <div class="logo">3DSTAILab Ting Han</div>
     <nav class="nav-links">
-      <a href="index.html" class="active" aria-current="page">Home</a>
-      <a href="research.html">Research</a>
-      <a href="showcase.html">Showcase</a>
+      <a href="index.html" class="active" aria-current="page" data-zh="首页">Home</a>
+      <a href="research.html" data-zh="科研">Research</a>
+      <a href="showcase.html" data-zh="成果展示">Showcase</a>
       <!-- <a href="project.html">Project</a> -->
       <!-- <a href="experiences.html">Experiences</a> -->
-      <a href="act.html">Activities</a>
-      <a href="partners.html">Partners</a>
+      <a href="act.html" data-zh="学术活动">Activities</a>
+      <a href="partners.html" data-zh="合作伙伴">Partners</a>
       <!-- <a href="index_v1.html">Portfolio v1</a> -->
-      <!--<span class="lang-switch">
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh">中文</button>
-      </span> -->
-    </nav>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </nav>
+    <div class="header-actions">
+      <button class="site-language-toggle" id="site-language-toggle" type="button" hidden><span lang="zh-CN">中文</span></button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" data-zh-aria="切换导航菜单" aria-expanded="false">☰</button>
+    </div>
   </header>
   
   <!-- MAIN CONTENT -->
@@ -44,11 +45,11 @@
             </a> -->
             <a href="https://scholar.google.com/citations?user=IVWx-jwAAAAJ" target="_blank" rel="noopener" class="icon-link">
                 <img src="images/icons/googlescholar.svg" alt="Google Scholar" />
-                <span class="icon-label">Scholar</span>
+                <span class="icon-label" data-zh="学术主页">Scholar</span>
               </a>
             <a href="mailto:hant23@mail2.sysu.edu.cn" class="icon-link">
               <img src="images/icons/email.svg" alt="Email" />
-              <span class="icon-label">SYSU Email</span>
+              <span class="icon-label" data-zh="中大邮箱">SYSU Email</span>
             </a>
             <a href="mailto:ting.devin.han@gmail.com" class="icon-link">
               <img src="images/icons/email.svg" alt="Email" />
@@ -61,30 +62,30 @@
           <!-- timeline-->
            <div>
             <div class="timeline-header">
-                <h2 class="timeline-title">Experience</h2>
+                <h2 class="timeline-title" data-zh="教育与访问经历">Experience</h2>
                 <!-- <p class="timeline-description">“Looking back, this journey is filled with moments of growth, challenges overcome, and valuable lessons learned. Each step has shaped who I am today.”</p> -->
               </div>
             <div class="timeline-vertical-wrapper">
                 <div class="timeline-vertical">
                   <div class="timeline-item">
                     <div class="circle"></div>
-                    <p class="timeline-label">2025.10<br><span>Joint Ph.D. Student @ UofG</span></p>
+                    <p class="timeline-label">2025.10<br><span data-zh="格拉斯哥大学联合培养博士生">Joint Ph.D. Student @ UofG</span></p>
                   </div>
                   <div class="timeline-item">
                     <div class="circle"></div>
-                    <p class="timeline-label">2025.3<br><span>Joint Ph.D. Student @ SIAT</span></p>
+                    <p class="timeline-label">2025.3<br><span data-zh="中科院深圳先进院联合培养博士生">Joint Ph.D. Student @ SIAT</span></p>
                   </div>
                   <div class="timeline-item">
                     <div class="circle"></div>
-                    <p class="timeline-label">2023.9<br><span>Ph.D. Student @ SYSU</span></p>
+                    <p class="timeline-label">2023.9<br><span data-zh="中山大学博士研究生">Ph.D. Student @ SYSU</span></p>
                   </div>
                   <div class="timeline-item">
                     <div class="circle"></div>
-                    <p class="timeline-label">2020.9<br><span>M.Sc. Student @ JMU</span></p>
+                    <p class="timeline-label">2020.9<br><span data-zh="集美大学硕士研究生">M.Sc. Student @ JMU</span></p>
                   </div>
                   <div class="timeline-item">
                     <div class="circle"></div>
-                    <p class="timeline-label">2015.9<br><span>B.Sc. Student @ SXU</span></p>
+                    <p class="timeline-label">2015.9<br><span data-zh="山西大学本科生">B.Sc. Student @ SXU</span></p>
                   </div>
                   <!-- Add more items as needed -->
                 </div>
@@ -95,12 +96,12 @@
           <section class="visitor-globe-card" aria-labelledby="visitor-globe-title" data-visitor-api="https://dlxddudwkwsctejdbngi.supabase.co/functions/v1/visitor-globe">
             <div class="visitor-globe-header">
               <div>
-                <p class="visitor-globe-kicker">Global visitors</p>
-                <h2 id="visitor-globe-title">Visitors Around the World</h2>
+                <p class="visitor-globe-kicker" data-zh="全球访客">Global visitors</p>
+                <h2 id="visitor-globe-title" data-zh="全球访客分布">Visitors Around the World</h2>
               </div>
               <span class="visitor-globe-status" id="visitor-globe-status">
                 <span class="visitor-globe-status-dot" aria-hidden="true"></span>
-                <span id="visitor-globe-status-text">Interactive</span>
+                <span id="visitor-globe-status-text" data-zh="互动模式">Interactive</span>
               </span>
             </div>
 
@@ -110,17 +111,17 @@
                 width="640"
                 height="640"
                 role="img"
-                aria-label="Interactive purple globe showing visitor locations"
+                aria-label="Interactive purple globe showing visitor locations" data-zh-aria="显示访客位置的互动地球仪"
               ></canvas>
               <div class="visitor-globe-halo" aria-hidden="true"></div>
             </div>
 
             <div class="visitor-globe-footer">
-              <button class="visitor-location-button" id="visitor-location-button" type="button">
+              <button class="visitor-location-button" id="visitor-location-button" type="button" data-zh="记录我的访问">
                 Mark my visit
               </button>
             </div>
-            <p class="visitor-globe-privacy">Location is approximate. Raw IP addresses are never stored.</p>
+            <p class="visitor-globe-privacy" data-zh="仅显示大致位置，不保存原始 IP 地址。">Location is approximate. Raw IP addresses are never stored.</p>
           </section>
  
                   
@@ -128,19 +129,19 @@
         
         <div class="right-column">
         <div class="intro-text">
-          <h1>Hello, I'm Ting Han (韩汀)</h1>
+          <h1 data-zh="你好，我是韩汀（Ting Han）">Hello, I'm Ting Han (韩汀)</h1>
           <div class="highlight-quote">
-            <p>The best way to predict the future is to create it.</p>
+            <p data-zh="预测未来最好的方式，就是创造未来。">The best way to predict the future is to create it.</p>
           </div>
           
-          <p>I am currently a third year Ph.D. student in <a href="https://sges.sysu.edu.cn/">School of Geospatial Engineering and Science</a>, <a href="https://www.sysu.edu.cn/">Sun Yat-Sen University</a>, majoring in <strong>Cartography and Geographic Information System</strong>, under the supervision of Professor <a href="https://sges.sysu.edu.cn/teacher/1184"><strong>Yiping Chen</strong></a> in <a href="https://sysu-3dstailab.github.io/3DSTAILab/index.html"><strong>3DSTAILab</strong></a></p>
-          <p>I am a joint Ph.D. student for <strong>Geospatial Artificial Intelligence</strong> in <a href="https://www.gla.ac.uk/schools/ges/">School of Geographical and Earth Sciences, University of Glasgow</a>, under the guidance of Assistant Professor <a href="https://meiliuwu.github.io/"><strong>Meiliu Wu</strong></a>.</p>
-          <p>I am also a joint Ph.D. student for <strong>Sustainable Urban Development</strong> in <a href="https://www.siat.ac.cn/">Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</a>, under the guidance of Associate Researcher <a href="https://people.ucas.edu.cn/~sunliqun"><strong>Liqun Sun</strong></a>.</p>
-          <p>I graduated from the School of Computer Engineering at Jimei University for my master's degree in <strong>Information and Communication Engineering</strong>, where my advisor was Professor <a href="https://cec.jmu.edu.cn/info/1008/4123.htm"><strong>Guorong Cai</strong></a>.</p>
+          <p data-zh-html="我目前是&lt;a href=&quot;https://www.sysu.edu.cn/&quot;&gt;中山大学&lt;/a&gt;&lt;a href=&quot;https://sges.sysu.edu.cn/&quot;&gt;遥感科学与技术学院&lt;/a&gt;博士三年级学生，专业为&lt;strong&gt;地图学与地理信息系统&lt;/strong&gt;，在&lt;a href=&quot;https://sysu-3dstailab.github.io/3DSTAILab/index.html&quot;&gt;&lt;strong&gt;3DSTAILab&lt;/strong&gt;&lt;/a&gt;由&lt;a href=&quot;https://sges.sysu.edu.cn/teacher/1184&quot;&gt;&lt;strong&gt;陈一平教授&lt;/strong&gt;&lt;/a&gt;指导。">I am currently a third year Ph.D. student in <a href="https://sges.sysu.edu.cn/">School of Geospatial Engineering and Science</a>, <a href="https://www.sysu.edu.cn/">Sun Yat-Sen University</a>, majoring in <strong>Cartography and Geographic Information System</strong>, under the supervision of Professor <a href="https://sges.sysu.edu.cn/teacher/1184"><strong>Yiping Chen</strong></a> in <a href="https://sysu-3dstailab.github.io/3DSTAILab/index.html"><strong>3DSTAILab</strong></a></p>
+          <p data-zh-html="我在&lt;a href=&quot;https://www.gla.ac.uk/schools/ges/&quot;&gt;格拉斯哥大学地理与地球科学学院&lt;/a&gt;开展&lt;strong&gt;地理空间人工智能&lt;/strong&gt;方向的博士联合培养，导师为&lt;a href=&quot;https://meiliuwu.github.io/&quot;&gt;&lt;strong&gt;Meiliu Wu&lt;/strong&gt;&lt;/a&gt;助理教授。">I am a joint Ph.D. student for <strong>Geospatial Artificial Intelligence</strong> in <a href="https://www.gla.ac.uk/schools/ges/">School of Geographical and Earth Sciences, University of Glasgow</a>, under the guidance of Assistant Professor <a href="https://meiliuwu.github.io/"><strong>Meiliu Wu</strong></a>.</p>
+          <p data-zh-html="我也在&lt;a href=&quot;https://www.siat.ac.cn/&quot;&gt;中国科学院深圳先进技术研究院&lt;/a&gt;开展&lt;strong&gt;可持续城市发展&lt;/strong&gt;方向的博士联合培养，导师为&lt;a href=&quot;https://people.ucas.edu.cn/~sunliqun&quot;&gt;&lt;strong&gt;孙立群&lt;/strong&gt;&lt;/a&gt;副研究员。">I am also a joint Ph.D. student for <strong>Sustainable Urban Development</strong> in <a href="https://www.siat.ac.cn/">Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</a>, under the guidance of Associate Researcher <a href="https://people.ucas.edu.cn/~sunliqun"><strong>Liqun Sun</strong></a>.</p>
+          <p data-zh-html="我在集美大学计算机工程学院获得&lt;strong&gt;信息与通信工程&lt;/strong&gt;硕士学位，导师为&lt;a href=&quot;https://cec.jmu.edu.cn/info/1008/4123.htm&quot;&gt;&lt;strong&gt;蔡国荣教授&lt;/strong&gt;&lt;/a&gt;。">I graduated from the School of Computer Engineering at Jimei University for my master's degree in <strong>Information and Communication Engineering</strong>, where my advisor was Professor <a href="https://cec.jmu.edu.cn/info/1008/4123.htm"><strong>Guorong Cai</strong></a>.</p>
         </div>
         <div class="additional-text">
-            <h1 id="research-focus">Topics of Interest</h1>
-            <p>
+            <h1 id="research-focus" data-zh="研究兴趣">Topics of Interest</h1>
+            <p data-zh-html="我的研究方向是&lt;strong&gt;地理空间人工智能&lt;/strong&gt;，重点将&lt;strong&gt;深度学习&lt;/strong&gt;应用于遥感三维点云处理。我致力于研发可解释、可泛化的人工智能模型，从多源地理空间数据中分析城市形态、植被结构与建成环境。我关注如何结合空间认知与数据驱动方法，服务于城市分析、环境监测和以人为中心的地理信息应用，尤其关注多模态学习和基础模型如何帮助我们理解城市与全球尺度的地理空间。">
               My research interests focus on advancing <strong>geospatial artificial intelligence</strong> by integrating <strong>deep learning theories and methods</strong> into 3D point cloud processing for <strong>remote sensing applications</strong>. 
               I aim to develop <strong>interpretable and generalizable AI models</strong> that can effectively analyze <strong>urban morphology</strong>, <strong>vegetation structure</strong>, and <strong>built environments</strong> from multi-source geospatial data. 
               My work emphasizes the synergy of <strong>spatial cognition</strong> and <strong>data-driven intelligence</strong>, promoting sustainable development through <strong>urban analytics</strong>, <strong>environmental monitoring</strong>, and <strong>human-centered geoinformation services</strong>.
@@ -150,8 +151,8 @@
               <!-- <img src="images/Asset 1.png" alt="research_interest" style="margin-bottom: 2rem;" /> -->
 
             <!-- Featured Publications -->
-            <h1>Selected Publications</h1>
-            <div class="featured-publications">
+            <h1 data-zh="代表性论文">Selected Publications</h1>
+            <div class="featured-publications" lang="en">
               <div class="pub-item">
                 <div class="pub-image">
                   <img src="images/research_figures/BAT.gif" alt="BAT" />
@@ -215,40 +216,40 @@
             </div>
 
             <!-- Skills & Expertise -->
-            <h1>Expertise</h1>
+            <h1 data-zh="研究专长与学术经历">Expertise</h1>
             <div class="skills-section">
               <div class="skill-category">
-                <h3>🔬 Research Areas</h3>
+                <h3 data-zh="🔬 研究方向">🔬 Research Areas</h3>
                 <div class="skill-tags">
-                  <span class="skill-tag">Computer Vision</span>
-                  <span class="skill-tag">3D Point Clouds</span>
-                  <span class="skill-tag">Remote Sensing</span>
-                  <span class="skill-tag">Urban Analytics</span>
-                  <span class="skill-tag">Deep Learning</span>
+                  <span class="skill-tag" data-zh="计算机视觉">Computer Vision</span>
+                  <span class="skill-tag" data-zh="三维点云">3D Point Clouds</span>
+                  <span class="skill-tag" data-zh="遥感">Remote Sensing</span>
+                  <span class="skill-tag" data-zh="城市分析">Urban Analytics</span>
+                  <span class="skill-tag" data-zh="深度学习">Deep Learning</span>
                 </div>
               </div>
             </div>
 
             <div class="skills-section">
               <div class="skill-category">
-                <h3>📌 Awards and Certifications</h3>
+                <h3 data-zh="📌 获奖与荣誉">📌 Awards and Certifications</h3>
                 <div style="max-height: 300px; overflow-y: auto; border: 1px solid #e0e4ea; border-radius: 12px; padding: 18px 22px; background: #fff; box-shadow: 0 4px 16px rgba(60,72,88,0.08); transition: box-shadow 0.2s; scrollbar-width: thin; scrollbar-color: #b3b3b3 #f5f5f5;">
                   <ol style="padding-left: 20px; margin: 0;">
-                    <li style="margin-bottom: 10px;"><strong>Best Paper Award</strong>(2#), <strong>Excellent Presentation Award</strong>(2#), and <strong>Excellent Poster Award</strong>(2#) in the National Academic Forum for Doctoral Students in Remote Sensing, 2026. </li>
-                    <li style="margin-bottom: 10px;"><strong>First Prize</strong> in the 3D LiDAR Point Cloud Data Processing Competition at the 9th National LiDAR Conference, 2025. (2#)</li>
-                    <li style="margin-bottom: 10px;"><strong>First Prize</strong> in the 3D LiDAR Point Cloud Data Processing Competition at the 8th National LiDAR Conference, 2024. (1#)</li>
-                    <li style="margin-bottom: 10px;"><strong>Best Paper Award</strong> at the 2nd Global Forum on Space Information for Sustainable Development, 2024. (1#)</li>
-                    <li style="margin-bottom: 10px;"><strong>Best Paper Award</strong> at the 7th National Conference on LiDAR, 2023. (1#)</li>
-                    <li style="margin-bottom: 10px;"><strong>First Prize</strong> in the 3D LiDAR Point Cloud Data Processing Competition at the 9th National LiDAR Conference, 2025. (2#)</li>
-                    <li style="margin-bottom: 10px;"><strong>Best Paper Award</strong> at the 8th National Conference on LiDAR, 2024. (2#)</li>
-                    <li style="margin-bottom: 10px;"><strong>Best Paper Award</strong> at the 1st Global Forum on Space Information for Sustainable Development, 2023. (2#)</li>
-                    <li style="margin-bottom: 10px;"><strong>Second Prize of Geographic Information Technology Progress Award</strong>, 2024. (12#)</li>
-                    <li style="margin-bottom: 10px;">Honourable Mention at the 1st CVPR Workshop on Urban Scene Modeling: Where Vision Meets Photogrammetry and Graphics - Building3D Competition, 2024. (2#)</li>
-                    <li style="margin-bottom: 10px;">Bronze Award at Application Track in Huawei Ascend AI Innovation Competition, Fujian, 2023. (2#)</li>
-                    <li style="margin-bottom: 10px;">First-Class Graduate Academic Scholarship at Sun Yat-sen University, 2024.</li>
-                    <li style="margin-bottom: 10px;">Outstanding Graduate at Jimei University, 2023.</li>
-                    <li style="margin-bottom: 10px;">Second-Class Graduate Academic Scholarship at Jimei University, 2020-2022.</li>
-                    <li style="margin-bottom: 10px;">Outstanding Graduate at Shanxi University, 2019.</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2026年全国遥感博士生学术论坛最佳论文奖、优秀报告奖和优秀海报奖（均排名第2）"><strong>Best Paper Award</strong>(2#), <strong>Excellent Presentation Award</strong>(2#), and <strong>Excellent Poster Award</strong>(2#) in the National Academic Forum for Doctoral Students in Remote Sensing, 2026. </li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2025年第九届全国激光雷达大会三维激光雷达点云数据处理竞赛一等奖（排名第2）"><strong>First Prize</strong> in the 3D LiDAR Point Cloud Data Processing Competition at the 9th National LiDAR Conference, 2025. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2024年第八届全国激光雷达大会三维激光雷达点云数据处理竞赛一等奖（排名第1）"><strong>First Prize</strong> in the 3D LiDAR Point Cloud Data Processing Competition at the 8th National LiDAR Conference, 2024. (1#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2024年第二届空间信息促进可持续发展全球论坛最佳论文奖（排名第1）"><strong>Best Paper Award</strong> at the 2nd Global Forum on Space Information for Sustainable Development, 2024. (1#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2023年第七届全国激光雷达大会最佳论文奖（排名第1）"><strong>Best Paper Award</strong> at the 7th National Conference on LiDAR, 2023. (1#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2025年第九届全国激光雷达大会三维激光雷达点云数据处理竞赛一等奖（排名第2）"><strong>First Prize</strong> in the 3D LiDAR Point Cloud Data Processing Competition at the 9th National LiDAR Conference, 2025. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2024年第八届全国激光雷达大会最佳论文奖（排名第2）"><strong>Best Paper Award</strong> at the 8th National Conference on LiDAR, 2024. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2023年首届空间信息促进可持续发展全球论坛最佳论文奖（排名第2）"><strong>Best Paper Award</strong> at the 1st Global Forum on Space Information for Sustainable Development, 2023. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2024年地理信息科技进步奖二等奖（排名第12）"><strong>Second Prize of Geographic Information Technology Progress Award</strong>, 2024. (12#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2024年首届 CVPR 城市三维场景建模研讨会 Building3D 竞赛荣誉提名（排名第2）">Honourable Mention at the 1st CVPR Workshop on Urban Scene Modeling: Where Vision Meets Photogrammetry and Graphics - Building3D Competition, 2024. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2023年华为昇腾 AI 创新大赛福建赛区应用赛道铜奖（排名第2）">Bronze Award at Application Track in Huawei Ascend AI Innovation Competition, Fujian, 2023. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2024年中山大学研究生一等学业奖学金">First-Class Graduate Academic Scholarship at Sun Yat-sen University, 2024.</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2023年集美大学优秀毕业生">Outstanding Graduate at Jimei University, 2023.</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2020–2022年集美大学研究生二等学业奖学金">Second-Class Graduate Academic Scholarship at Jimei University, 2020-2022.</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="2019年山西大学优秀毕业生">Outstanding Graduate at Shanxi University, 2019.</li>
                   </ol>
                 </div>
               </div>
@@ -256,13 +257,13 @@
 
             <div class="skills-section">
               <div class="skill-category">
-                <h3>🌞 Projects</h3>
+                <h3 data-zh="🌞 科研项目">🌞 Projects</h3>
                 <div style="max-height: 300px; overflow-y: auto; border: 1px solid #e0e4ea; border-radius: 12px; padding: 18px 22px; background: #fff; box-shadow: 0 4px 16px rgba(60,72,88,0.08); transition: box-shadow 0.2s; scrollbar-width: thin; scrollbar-color: #b3b3b3 #f5f5f5;">
                   <ol style="padding-left: 20px; margin: 0;">
-                    <li style="margin-bottom: 10px;">Doctoral Student Program of the Young S &amp; T Talents Cultivation Program, 2026-2027. (1#)</li>
-                    <li style="margin-bottom: 10px;">China Scholarship Council Program, 2025-2026. (1#)</li>
-                    <li style="margin-bottom: 10px;">Jiangxi Provincial Key Research and Development Program Project, 2026-2030. (3#)</li>
-                    <li style="margin-bottom: 10px;">Guangdong Basic and Applied Basic Research Foundation Program, 2024-2027. (2#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="青年科技人才培育工程博士生专项，2026–2027年（排名第1）">Doctoral Student Program of the Young S &amp; T Talents Cultivation Program, 2026-2027. (1#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="国家留学基金委项目，2025–2026年（排名第1）">China Scholarship Council Program, 2025-2026. (1#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="江西省重点研发计划项目，2026–2030年（排名第3）">Jiangxi Provincial Key Research and Development Program Project, 2026-2030. (3#)</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="广东省基础与应用基础研究基金项目，2024–2027年（排名第2）">Guangdong Basic and Applied Basic Research Foundation Program, 2024-2027. (2#)</li>
                   </ol>
                 </div>
               </div>
@@ -270,15 +271,15 @@
 
             <div class="skills-section">
               <div class="skill-category">
-                <h3>✨ Miscellaneous Experience</h3>
+                <h3 data-zh="✨ 其他学术经历">✨ Miscellaneous Experience</h3>
                 <div style="max-height: 300px; overflow-y: auto; border: 1px solid #e0e4ea; border-radius: 12px; padding: 18px 22px; background: #fff; box-shadow: 0 4px 16px rgba(60,72,88,0.08); transition: box-shadow 0.2s; scrollbar-width: thin; scrollbar-color: #b3b3b3 #f5f5f5;">
                   <ol style="padding-left: 20px; margin: 0;">
-                    <li style="margin-bottom: 10px;">Academic Secretary of Low-Altitude Remote Sensing Seminar.</li>
-                    <li style="margin-bottom: 10px;">Teaching Assistant for Computer Vision and Pattern Recognition Course (2023-2025).</li>
-                    <li style="margin-bottom: 10px;">Mangrove 3D Point Cloud Data Collection.</li>
-                    <li style="margin-bottom: 10px;">Co-author of the Monograph "Spatio-temporal Emergency Response".</li>
-                    <li style="margin-bottom: 10px;">Reviewer of IEEE GRSM, IEEE T-CYB, IEEE T-II, IEEE T-ITS, IEEE T-GRS, IEEE T-CSVT, PR, JAG, JEMA, IEEE IoT, IEEE RAL</li>
-                    <li style="margin-bottom: 10px;">Reviewer of CVPR, ACM MM, ECCV, ICRA, IROS, ICME</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="低空遥感研讨会学术秘书">Academic Secretary of Low-Altitude Remote Sensing Seminar.</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="《计算机视觉与模式识别》课程助教（2023–2025年）">Teaching Assistant for Computer Vision and Pattern Recognition Course (2023-2025).</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="参与红树林三维点云采集">Mangrove 3D Point Cloud Data Collection.</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="合著《时空应急响应》专著">Co-author of the Monograph "Spatio-temporal Emergency Response".</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="期刊审稿：IEEE GRSM、IEEE T-CYB、IEEE T-II、IEEE T-ITS、IEEE T-GRS、IEEE T-CSVT、PR、JAG、JEMA、IEEE IoT、IEEE RAL">Reviewer of IEEE GRSM, IEEE T-CYB, IEEE T-II, IEEE T-ITS, IEEE T-GRS, IEEE T-CSVT, PR, JAG, JEMA, IEEE IoT, IEEE RAL</li>
+                    <li style="margin-bottom: 10px;" data-zh-html="会议审稿：CVPR、ACM MM、ECCV、ICRA、IROS、ICME">Reviewer of CVPR, ACM MM, ECCV, ICRA, IROS, ICME</li>
                   </ol>
                 </div>
               </div>
@@ -293,10 +294,10 @@
   </main>
 
   <footer>
-    <p>&copy; 3DAI Lab Ting Han. All rights reserved.</p>
+    <p data-zh="© 3DAI Lab Ting Han。保留所有权利。">&copy; 3DAI Lab Ting Han. All rights reserved.</p>
   </footer>
 
   <script src="theme-effects.js?v=20260825b"></script>
-  <script src="script.js?v=20260824f"></script>
+  <script src="script.js?v=20261204lang" defer></script>
 </body>
 </html>
