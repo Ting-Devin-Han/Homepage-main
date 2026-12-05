@@ -46,6 +46,50 @@
     @media (min-width: 1280px) {
       main .research-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
+
+    main .research-grid .card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    main .research-grid .project-title { margin: 0 0 0.6rem; }
+    main .research-grid .project-description { margin: 0 0 0.55rem; }
+    main .research-grid .publication-link-label { margin-top: auto; }
+
+    /* Share track heights across each visual row, without truncating any bylines. */
+    @supports (grid-template-rows: subgrid) {
+      @media (min-width: 520px) {
+        main .research-grid {
+          row-gap: 0;
+          --publication-row-gap: clamp(12px, 1.2vw, 20px);
+        }
+        main .research-grid > .research-card {
+          display: grid;
+          grid-row: span 6;
+          grid-template-rows: subgrid;
+          margin-bottom: var(--publication-row-gap);
+        }
+        main .research-grid > .research-card > :is(img, .project-image-placeholder) {
+          grid-row: 1;
+          grid-column: 1;
+        }
+        main .research-grid > .research-card > .card-content {
+          display: grid;
+          grid-row: 2 / span 5;
+          grid-column: 1;
+          grid-template-rows: subgrid;
+        }
+        main .research-grid .card-content > .project-title { grid-row: 1; }
+        main .research-grid .card-content > .project-description:nth-child(2) { grid-row: 2; }
+        main .research-grid .card-content > .project-description:nth-child(3) { grid-row: 3; }
+        main .research-grid .card-content > .publication-link-label {
+          grid-row: 4;
+          margin-top: 0;
+        }
+        main .research-grid .card-content > .tags { grid-row: 5; align-self: start; }
+      }
+    }
   </style>
   <link rel="stylesheet" href="site-language.css?v=2" />
   <script src="site-language.js?v=2" defer></script>
