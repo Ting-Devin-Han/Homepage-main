@@ -20,6 +20,7 @@
     { id: 'activity-beijing-sep-2025', city: 'Beijing', region: 'China', date: 'September 2025', coordinates: [39.9042, 116.4074] },
     { id: 'activity-minneapolis-nov-2025', city: 'Minneapolis', region: 'USA', date: 'November 2025', coordinates: [44.9778, -93.265] },
     { id: 'activity-zhengzhou-apr-2026', city: 'Zhengzhou', region: 'China', date: 'April 2026', coordinates: [34.7466, 113.6254] },
+    { id: 'activity-wuzhen-may-2026', city: 'Wuzhen', region: 'China', date: 'May 9–10, 2026', dateZh: '2026 年 5 月 9–10 日', coordinates: [30.7568, 120.4798] },
     { id: 'activity-ningde-jun-2026', city: 'Ningde', region: 'China', date: 'June 7–13, 2026', dateZh: '2026 年 6 月 7–13 日', coordinates: [26.6657, 119.5477] },
     { id: 'activity-shenzhen-oct-2026', city: 'Shenzhen', region: 'China', date: 'October 30–November 1, 2026', dateZh: '2026 年 10 月 30 日至 11 月 1 日', coordinates: [22.5431, 114.0579] },
     { id: 'activity-wuhan-nov-2026', city: 'Wuhan', region: 'China', date: 'November 6–8, 2026', dateZh: '2026 年 11 月 6–8 日', coordinates: [30.5928, 114.3055] },
@@ -30,7 +31,7 @@
   const cityNames = {
     Dubai: '迪拜', Zhuhai: '珠海', 'Hong Kong': '香港', Shenzhen: '深圳',
     Guangzhou: '广州', Hangzhou: '杭州', Brisbane: '布里斯班', Beijing: '北京',
-    Minneapolis: '明尼阿波利斯', Zhengzhou: '郑州', Wuhan: '武汉', Shanghai: '上海', Ningde: '宁德'
+    Minneapolis: '明尼阿波利斯', Zhengzhou: '郑州', Wuhan: '武汉', Shanghai: '上海', Ningde: '宁德', Wuzhen: '乌镇'
   };
   const regionNames = { China: '中国', UAE: '阿联酋', Australia: '澳大利亚', USA: '美国' };
   const months = { April: 4, June: 6, July: 7, August: 8, September: 9, November: 11 };
@@ -67,8 +68,8 @@
   });
 
   if (summaryElement) {
-    write(summaryElement, `${groupedLocations.length} cities · ${activityRecords.length} activities`,
-      `${groupedLocations.length} 座城市 · ${activityRecords.length} 场活动`);
+    write(summaryElement, `${groupedLocations.length} locations · ${activityRecords.length} activities`,
+      `${groupedLocations.length} 个地点 · ${activityRecords.length} 场活动`);
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -268,8 +269,8 @@
   });
 
   if (statusElement) {
-    write(statusElement, `Zhuhai base connected to ${destinationLocations.length} activity cities. Drag to explore and use +/− to zoom.`,
-      `地图从珠海连到另外 ${destinationLocations.length} 座城市。拖动地图或用 +/− 缩放，点击标记查看活动。`);
+    write(statusElement, `Zhuhai base connected to ${destinationLocations.length} activity locations. Drag to explore and use +/− to zoom.`,
+      `地图从珠海连到另外 ${destinationLocations.length} 个活动地点。拖动地图或用 +/− 缩放，点击标记查看活动。`);
   }
 
   window.setTimeout(() => map.invalidateSize(), 0);
