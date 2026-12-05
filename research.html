@@ -14,6 +14,38 @@
       text-underline-offset: 0.15em;
     }
     .pub-content h3 > a { color: inherit; text-underline-offset: 0.15em; }
+
+    main > .container[data-year] {
+      box-sizing: border-box;
+      max-width: 1680px;
+      padding-inline: clamp(16px, 2vw, 32px);
+    }
+
+    main .research-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(12px, 1.2vw, 20px);
+      justify-items: stretch;
+    }
+
+    main .research-grid > .research-card { min-width: 0; }
+    main .research-grid .card-content { padding: 0.8rem; overflow-wrap: anywhere; }
+    main .research-grid .project-title { font-size: 1rem; line-height: 1.35; }
+    main .research-grid .project-description { font-size: 0.9rem; }
+    main .research-grid .research-card img,
+    main .research-grid .project-image-placeholder { height: clamp(110px, 12vw, 164px); }
+
+    @media (min-width: 520px) {
+      main .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 760px) {
+      main .research-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 980px) {
+      main .research-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+      main .research-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
   </style>
   <link rel="stylesheet" href="site-language.css?v=2" />
   <script src="site-language.js?v=2" defer></script>
