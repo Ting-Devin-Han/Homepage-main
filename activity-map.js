@@ -20,12 +20,12 @@
     { id: 'activity-beijing-sep-2025', city: 'Beijing', region: 'China', date: 'September 2025', coordinates: [39.9042, 116.4074] },
     { id: 'activity-minneapolis-nov-2025', city: 'Minneapolis', region: 'USA', date: 'November 2025', coordinates: [44.9778, -93.265] },
     { id: 'activity-zhengzhou-apr-2026', city: 'Zhengzhou', region: 'China', date: 'April 2026', coordinates: [34.7466, 113.6254] },
-    { id: 'activity-wuzhen-may-2026', city: 'Tongxiang', region: 'China', date: 'May 9–10, 2026', dateZh: '2026 年 5 月 9–10 日', coordinates: [30.7568, 120.4798] },
-    { id: 'activity-ningde-jun-2026', city: 'Ningde', region: 'China', date: 'June 7–13, 2026', dateZh: '2026 年 6 月 7–13 日', coordinates: [26.6657, 119.5477] },
-    { id: 'activity-shenzhen-oct-2026', city: 'Shenzhen', region: 'China', date: 'October 30–November 1, 2026', dateZh: '2026 年 10 月 30 日至 11 月 1 日', coordinates: [22.5431, 114.0579] },
-    { id: 'activity-wuhan-nov-2026', city: 'Wuhan', region: 'China', date: 'November 6–8, 2026', dateZh: '2026 年 11 月 6–8 日', coordinates: [30.5928, 114.3055] },
-    { id: 'activity-beijing-nov-2026', city: 'Beijing', region: 'China', date: 'November 13–15, 2026', dateZh: '2026 年 11 月 13–15 日', coordinates: [39.9042, 116.4074] },
-    { id: 'activity-shanghai-nov-2026', city: 'Shanghai', region: 'China', date: 'November 20–22, 2026', dateZh: '2026 年 11 月 20–22 日', coordinates: [31.2304, 121.4737] }
+    { id: 'activity-wuzhen-may-2026', city: 'Tongxiang', region: 'China', date: 'May 2026', coordinates: [30.7568, 120.4798] },
+    { id: 'activity-ningde-jun-2026', city: 'Ningde', region: 'China', date: 'June 2026', coordinates: [26.6657, 119.5477] },
+    { id: 'activity-shenzhen-oct-2026', city: 'Shenzhen', region: 'China', date: 'October 2026', coordinates: [22.5431, 114.0579] },
+    { id: 'activity-wuhan-nov-2026', city: 'Wuhan', region: 'China', date: 'November 2026', coordinates: [30.5928, 114.3055] },
+    { id: 'activity-beijing-nov-2026', city: 'Beijing', region: 'China', date: 'November 2026', coordinates: [39.9042, 116.4074] },
+    { id: 'activity-shanghai-nov-2026', city: 'Shanghai', region: 'China', date: 'November 2026', coordinates: [31.2304, 121.4737] }
   ];
 
   const cityNames = {
@@ -34,7 +34,7 @@
     Minneapolis: '明尼阿波利斯', Zhengzhou: '郑州', Wuhan: '武汉', Shanghai: '上海', Ningde: '宁德', Tongxiang: '桐乡'
   };
   const regionNames = { China: '中国', UAE: '阿联酋', Australia: '澳大利亚', USA: '美国' };
-  const months = { April: 4, June: 6, July: 7, August: 8, September: 9, November: 11 };
+  const months = { April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11 };
   const chineseDate = (date) => {
     const [month, year] = date.split(' ');
     return months[month] ? year + ' 年 ' + months[month] + ' 月' : date;
@@ -221,7 +221,7 @@
 
   const buildPopup = (location) => {
     const eventLinks = location.records.map((record) => (
-      `<li><a href="#${record.id}" data-activity-target="${record.id}">${pick(record.date, record.dateZh || chineseDate(record.date))}</a></li>`
+      `<li><a href="#${record.id}" data-activity-target="${record.id}">${pick(record.date, chineseDate(record.date))}</a></li>`
     )).join('');
 
     const isBase = location.city === baseCity;
